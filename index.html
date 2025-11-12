@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lechoneria Bucaneros | Sabor Tolimense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- FORMULARIO DE ACCESO -->
+    <div class="overlay" id="login-overlay">
+      <div class="login-box">
+        <h2>Registro de acceso</h2>
+        <form id="login-form" action="registrar.php" method="POST">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+
+          <label for="celular">Celular</label>
+          <input type="tel" id="celular" name="celular" placeholder="Ej: 3001234567" required>
+
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+
+          <button type="submit" class="btn">Registrarme</button>
+          <p id="error-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo Lechoneria Bucaneros" class="logo-img">
+            <h1>Lechoneria Bucaneros</h1>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#pedidos">Pedidos</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="hero">
+        <div class="slider">
+            <div class="slides">
+                <img src="img/Diseño sin título.png" alt="Lechona Tradicional">
+                <img src="img/logo.png" alt="Porción de Lechona">
+                <img src="img/lechona-porcion.jpg" alt="Lechona Servida">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h2>La auténtica lechona tolimense</h2>
+            <p>Sabores tradicionales, ingredientes frescos y pasión por la buena comida.</p>
+            <a href="#pedidos" class="btn">Haz tu pedido ahora</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MENÚ -->
+    <section id="menu" class="menu-section">
+        <h2>Nuestro Menú</h2>
+        <p>Elige tu porción favorita o arma tu combo especial</p>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="img/lechona-porcion.jpg" alt="Porción de Lechona">
+                <h3>Porción Tradicional</h3>
+                <p>Arroz, garbanzo, cuero crocante y arepa.</p>
+                <span class="price">$15.000</span>
+                <a href="#pedidos" class="btn">Pedir</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="img/lechona-combo.jpg" alt="Combo Familiar">
+                <h3>Combo Familiar</h3>
+                <p>4 porciones + bebida 1.5L</p>
+                <span class="price">$55.000</span>
+                <a href="#pedidos" class="btn">Pedir</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="img/lechona-entera.jpg" alt="Lechona Entera">
+                <h3>Lechona Entera</h3>
+                <p>Ideal para eventos y celebraciones.</p>
+                <span class="price">Desde $400.000</span>
+                <a href="#pedidos" class="btn">Cotizar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PEDIDOS -->
+    <section id="pedidos" class="pedidos-section">
+        <h2>Haz tu Pedido</h2>
+        <p>Recibe tu lechona caliente en casa o recógela en nuestro punto de venta.</p>
+        <a href="https://wa.me/573001234567" target="_blank" class="btn whatsapp-btn">📱 Pedir por WhatsApp</a>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <section id="nosotros" class="nosotros-section">
+        <div class="nosotros-content">
+            <img src="img/nosotros.jpg" alt="Equipo Bucaneros">
+            <div class="text">
+                <h2>Nuestra Historia</h2>
+                <p>
+                    Somos una familia tolimense dedicada a mantener viva la tradición de la auténtica lechona artesanal.
+                    Desde 2010, Lechoneria Bucaneros ha llevado a miles de hogares el sabor que nos representa.
+                </p>
+                <p>
+                    Usamos ingredientes frescos, recetas tradicionales y un toque de amor en cada preparación.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" class="contacto-section">
+        <h2>Contáctanos</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p>📍 Dirección: Calle 123 #45-67, Ibagué, Tolima</p>
+                <p>📞 Teléfono: +57 300 123 4567</p>
+                <p>📧 Email: pedidos@lechoneriabucaneros.com</p>
+            </div>
+            <div class="mapa">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18..."
+                    width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <p>&copy; 2025 Lechoneria Bucaneros. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT DE REGISTRO -->
+   <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const overlay = document.getElementById("login-overlay");
+  const form = document.getElementById("login-form");
+  const errorMsg = document.getElementById("error-msg");
+
+  // Verificar si el registro fue exitoso
+  const urlParams = new URLSearchParams(window.location.search);
+  const registroOk = urlParams.get("registro");
+
+  // Solo mostrar el formulario si NO se acaba de registrar
+  if (registroOk !== "ok") {
+    overlay.style.display = "flex";
+  } else {
+    overlay.style.display = "none";
+  }
+
+  form.addEventListener("submit", (e) => {
+    const nombre = document.getElementById("nombre").value.trim();
+    const celular = document.getElementById("celular").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+
+    if (nombre === "" || celular === "" || correo === "") {
+      e.preventDefault();
+      errorMsg.textContent = "Por favor, completa todos los campos.";
+      return;
+    }
+
+    const celularValido = /^[0-9]{10}$/.test(celular);
+    const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+
+    if (!celularValido) {
+      e.preventDefault();
+      errorMsg.textContent = "El número de celular debe tener 10 dígitos.";
+      return;
+    }
+
+    if (!correoValido) {
+      e.preventDefault();
+      errorMsg.textContent = "Por favor, ingresa un correo electrónico válido.";
+      return;
+    }
+
+    errorMsg.textContent = "";
+  });
+});
+</script>
+ 
+</body>
+</html>
+
+
+

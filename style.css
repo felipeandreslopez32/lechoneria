@@ -1,0 +1,425 @@
+/* ==============================
+   PALETA DE COLORES
+=================================*/
+:root {
+  --color-rosa: #F8A9A1;
+  --color-marron: #5A4A3F;
+  --color-rojo: #D32E2E;
+  --color-azul: #004C91;
+  --color-dorado: #E5B85C;
+  --color-fondo: #FFF9F3;
+}
+
+/* ==============================
+   RESET Y BASE
+=================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-marron);
+  line-height: 1.6;
+}
+
+/* ==============================
+   HEADER
+=================================*/
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--color-rojo);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-img {
+  width: 90px;
+  height: auto;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+  color: var(--color-dorado);
+}
+
+/* ==============================
+   HERO / INICIO
+=================================*/
+.hero {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Slider de imágenes con efecto fade */
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slides img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: fade 9s infinite;
+}
+
+/* 3 imágenes = 9s total (3s por imagen) */
+.slides img:nth-child(1) { animation-delay: 0s; }
+.slides img:nth-child(2) { animation-delay: 3s; }
+.slides img:nth-child(3) { animation-delay: 6s; }
+
+@keyframes fade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  background: rgba(0,0,0,0.45);
+  border-radius: 10px;
+  width: fit-content;
+  margin: 0 auto;
+  backdrop-filter: blur(3px);
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  color: var(--color-dorado);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+
+/* ==============================
+   BOTONES GENERALES
+=================================*/
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  background-color: var(--color-rojo);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-dorado);
+  color: #000;
+}
+
+/* ==============================
+   MENÚ / PRODUCTOS
+=================================*/
+.menu-section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.menu-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--color-rojo);
+}
+
+.menu-section p {
+  margin-bottom: 2rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+.menu-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+}
+
+.menu-item img {
+  width: 100%;
+  border-radius: 10px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.menu-item h3 {
+  color: var(--color-azul);
+  margin-top: 1rem;
+}
+
+.menu-item p {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.price {
+  font-weight: bold;
+  color: var(--color-dorado);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ==============================
+   PEDIDOS
+=================================*/
+.pedidos-section {
+  text-align: center;
+  background-color: var(--color-azul);
+  color: #fff;
+  padding: 4rem 2rem;
+}
+
+.whatsapp-btn {
+  background-color: #25d366;
+}
+
+.whatsapp-btn:hover {
+  background-color: #1ebe5b;
+}
+
+/* ==============================
+   NOSOTROS
+=================================*/
+.nosotros-section {
+  background-color: #fff;
+  padding: 4rem 2rem;
+}
+
+.nosotros-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.nosotros-content img {
+  width: 400px;
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.nosotros-content .text {
+  max-width: 500px;
+}
+
+.nosotros-content h2 {
+  color: var(--color-rojo);
+  margin-bottom: 1rem;
+}
+
+/* ==============================
+   CONTACTO
+=================================*/
+.contacto-section {
+  background-color: var(--color-fondo);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.contacto-section h2 {
+  color: var(--color-rojo);
+  margin-bottom: 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.contact-info p {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.mapa iframe {
+  border-radius: 10px;
+  width: 100%;
+  height: 250px;
+}
+
+/* ==============================
+   FOOTER
+=================================*/
+.main-footer {
+  background-color: var(--color-azul);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ==============================
+   FORMULARIO DE ACCESO
+=================================*/
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.login-box {
+  background: #fff;
+  color: #333;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: center;
+  animation: aparecer 0.6s ease;
+}
+
+.login-box h2 {
+  margin-bottom: 1rem;
+  color: var(--color-dorado);
+}
+
+.login-box label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  margin-top: 0.8rem;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--color-dorado);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.3s;
+}
+
+.login-box button:hover {
+  background: #cfa44d;
+}
+
+#error-msg {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==============================
+   RESPONSIVE
+=================================*/
+@media (max-width: 768px) {
+  .main-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .nosotros-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
