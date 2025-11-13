@@ -77,3 +77,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // Si se entra aquí sin POST redirigimos al index
 header("Location: index.html");
 exit;
+g
